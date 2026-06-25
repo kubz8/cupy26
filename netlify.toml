@@ -1,0 +1,23 @@
+# Publish from the root directory (site files sit at the top level).
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Pretty endpoint:  /api/wc?resource=standings  →  the function
+[[redirects]]
+  from = "/api/wc"
+  to = "/.netlify/functions/wc"
+  status = 200
+
+# Security headers on every page (defense-in-depth against XSS/clickjacking)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://flagcdn.com data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"

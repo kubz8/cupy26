@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מונדיאל 2026 ⚽ World Cup Hub</title>
+<meta name="description" content="מרכז המונדיאל 2026 — בתים, משחקים, נוקאאוט, כובשים ואצטדיונים, עם נתונים חיים.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Archivo+Black&family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9A84C;--dark-bg:#080C14;--dark-surface:#0E1420;--dark-card:#131924;--dark-border:rgba(201,168,76,0.2);--text-primary:#F0EDE6;--text-secondary:#8A94A6;--green-win:#2ECC71;--red-loss:#E74C3C;--blue-draw:#3498DB;--fifa-red:#E1342C;--fifa-green:#1FA04E;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--dark-bg);color:var(--text-primary);font-family:'Assistant',sans-serif;min-height:100vh;direction:rtl;}
+  body::before{content:'⚽';position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:600px;opacity:0.015;pointer-events:none;z-index:0;user-select:none;}
+  .hero{position:relative;background:linear-gradient(180deg,#0D1829 0%,var(--dark-bg) 100%);padding:1.1rem 2rem;border-bottom:1px solid var(--dark-border);overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(201,168,76,0.08) 0%,transparent 70%);pointer-events:none;}
+  .hero-inner{position:relative;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;flex-direction:row-reverse;}
+  .hero-text{display:flex;align-items:center;gap:16px;}
+  .trophy-svg{width:58px;height:auto;flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(201,168,76,0.35));}
+  .wordmark{display:flex;flex-direction:column;gap:4px;}
+  .wm-top{font-family:'Archivo Black','Anton',sans-serif;font-size:clamp(20px,2.6vw,27px);letter-spacing:0.5px;line-height:0.95;display:flex;gap:8px;align-items:baseline;direction:ltr;}
+  .wm-yr{color:var(--gold);}
+  .wm-host{display:flex;gap:10px;align-items:center;font-family:'Archivo Black','Anton',sans-serif;font-size:14px;letter-spacing:1px;direction:ltr;}
+  .wm-can{color:var(--fifa-red,#E1342C);}
+  .wm-mex{color:var(--fifa-green,#1FA04E);}
+  .wm-usa{color:#2D6FD6;}
+  .wm-stats{color:var(--text-secondary);font-size:11px;font-weight:300;letter-spacing:0.3px;margin-top:2px;text-align:left;}
+  .data-status{font-size:11px;padding:4px 12px;border-radius:12px;display:inline-block;margin-top:6px;}
+  .data-status.live{background:rgba(46,204,113,0.15);color:var(--green-win);}
+  .data-status.demo{background:rgba(201,168,76,0.12);color:var(--gold);}
+  .countdown{display:flex;gap:10px;flex-shrink:0;direction:ltr;}
+  .cd-unit{text-align:center;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:8px 14px;min-width:58px;}
+  .cd-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);line-height:1;display:block;}
+  .cd-label{font-size:9px;color:var(--text-secondary);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;display:block;}
+  .nav{display:flex;background:var(--dark-surface);border-bottom:1px solid var(--dark-border);position:sticky;top:0;z-index:100;}
+  .nav-inner{display:flex;gap:4px;width:100%;max-width:1180px;margin:0 auto;padding:0.6rem 2rem 0;overflow-x:auto;scrollbar-width:none;}
+  .nav-inner::-webkit-scrollbar{display:none;}
+  .nav-btn{background:none;border:none;color:var(--text-secondary);font-family:'Assistant',sans-serif;font-size:14px;font-weight:600;padding:10px 20px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;position:relative;top:1px;border-radius:8px 8px 0 0;}
+  .nav-btn:hover{color:var(--text-primary);background:rgba(201,168,76,0.05);}
+  .nav-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:rgba(201,168,76,0.1);}
+  .content{padding:1.75rem 2rem;position:relative;z-index:1;max-width:1180px;margin:0 auto;}
+  .section{display:none;}
+  .section.active{display:block;}
+  .loading{text-align:center;padding:4rem;color:var(--text-secondary);}
+  .spinner{width:40px;height:40px;border:3px solid rgba(201,168,76,0.2);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 1rem;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .info-banner{background:rgba(52,152,219,0.08);border:1px solid rgba(52,152,219,0.3);border-radius:12px;padding:12px 16px;margin-bottom:1.5rem;font-size:13px;color:var(--text-secondary);display:flex;gap:10px;align-items:flex-start;line-height:1.5;}
+  .info-banner b{color:var(--blue-draw);}
+  .groups-toggle,.fixtures-controls{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap;}
+  .toggle-label{font-size:13px;color:var(--text-secondary);}
+  .toggle-btn{background:var(--dark-card);border:1px solid var(--dark-border);color:var(--text-secondary);font-family:'Assistant',sans-serif;font-size:14px;padding:9px 18px;border-radius:22px;cursor:pointer;transition:all 0.2s;}
+  .toggle-btn.active{background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.5);color:var(--gold);}
+  .groups-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .group-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:14px;overflow:hidden;}
+  .group-header{background:rgba(201,168,76,0.08);padding:11px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--dark-border);}
+  .group-name{font-weight:700;font-size:18px;color:var(--gold);}
+  .standings-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .standings-table th{color:var(--text-secondary);font-weight:600;font-size:9.5px;padding:8px 4px;text-align:center;border-bottom:1px solid rgba(201,168,76,0.1);}
+  .standings-table th:first-child{text-align:right;padding-right:10px;}
+  .standings-table td{padding:9px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text-primary);}
+  .standings-table td:first-child{text-align:right;padding-right:10px;}
+  .standings-table tr:last-child td{border-bottom:none;}
+  /* the ONLY column cue: a colored bar on the right edge marking who advances */
+  .standings-table tr.qualify td:first-child{box-shadow:inset -3px 0 0 var(--green-win);}
+  .standings-table tr.maybe-qualify td:first-child{box-shadow:inset -3px 0 0 var(--blue-draw);}
+  .team-cell{display:flex;align-items:center;gap:8px;font-weight:600;}
+  .flag{width:24px;height:18px;border-radius:3px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,0.1);}
+  .flag-sm{width:18px;height:13px;}
+  .flag-placeholder{display:inline-flex;align-items:center;justify-content:center;background:var(--dark-surface);color:var(--text-secondary);font-weight:700;border-radius:3px;flex-shrink:0;}
+  .pts-badge{font-weight:700;color:var(--gold);}
+  .fixture-top{text-align:center;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;gap:8px;align-items:center;justify-content:center;}
+  .fixture-date-tag{display:inline-block;font-size:11px;font-weight:600;color:var(--text-secondary);}
+  .fixture-scorers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.04);}
+  .scorer-col{display:flex;flex-direction:column;gap:2px;}
+  .scorer-col:first-child{text-align:right;}
+  .scorer-col:last-child{text-align:left;}
+  .scorer-list{display:flex;flex-direction:column;gap:2px;}
+  .scorer-item{font-size:11px;color:var(--text-secondary);}
+  .scorer-item::before{content:'⚽ ';font-size:9px;}
+  .fixture-group-header{font-size:15px;color:var(--gold);letter-spacing:1px;padding:18px 0 9px;border-bottom:1px solid var(--dark-border);margin-bottom:8px;font-weight:700;}
+  .fixture-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;padding:11px 14px;margin-bottom:7px;transition:border-color 0.2s;}
+  .fixture-card:hover{border-color:rgba(201,168,76,0.4);}
+  .fixture-card.live{border-color:rgba(46,204,113,0.5);}
+  .fixture-card.finished{opacity:0.75;}
+  /* inner block capped & centered; wider gap gives the teams more breathing room */
+  .fixture-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:36px;max-width:520px;margin:0 auto;}
+  .fixture-team{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;}
+  .fixture-team.home{justify-content:flex-end;}
+  .fixture-team.away{flex-direction:row-reverse;justify-content:flex-end;}
+  .fixture-score{text-align:center;min-width:64px;}
+  .score-nums{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;}
+  .score-time{font-size:16px;font-weight:700;color:var(--text-primary);display:block;margin-top:1px;}
+  .live-badge{display:inline-block;background:rgba(46,204,113,0.15);color:var(--green-win);font-size:9px;letter-spacing:2px;padding:2px 8px;border-radius:10px;text-transform:uppercase;font-weight:700;animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  .fixture-venue{text-align:center;font-size:11px;color:var(--text-secondary);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.04);}
+  .fixture-venue .city{color:var(--gold);}
+  .fixture-group-tag{display:inline-block;font-size:12.5px;font-weight:600;background:rgba(201,168,76,0.14);color:var(--gold);padding:2px 10px;border-radius:8px;margin-right:6px;}
+  .knockout-container{overflow-x:auto;padding-bottom:1rem;-webkit-overflow-scrolling:touch;}
+  .scroll-hint{font-size:11px;color:var(--text-secondary);text-align:center;margin-bottom:8px;display:none;}
+  .bracket{display:flex;min-width:920px;align-items:stretch;}
+  .bracket-round{flex:1;display:flex;flex-direction:column;min-width:160px;}
+  .bracket-round-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--gold);text-align:center;padding:7px;margin-bottom:6px;border-bottom:1px solid var(--dark-border);}
+  .bracket-round-title small{display:block;font-family:'Assistant',sans-serif;font-size:10px;letter-spacing:0;color:var(--text-secondary);}
+  .bracket-matches{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:0;padding:0 3px;}
+  /* wrapper holds connector lines; the card sits inside */
+  .bracket-match-wrap{flex:0 0 auto;position:relative;display:flex;align-items:center;}
+  .bracket-match{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:7px;overflow:hidden;width:100%;display:flex;flex-direction:column;}
+  /* connector stubs (gold), drawn in RTL: outgoing on left, incoming on right */
+  .bracket-round:not(:last-child) .bracket-match-wrap::after{content:'';position:absolute;left:-4px;top:50%;width:8px;height:2px;background:rgba(201,168,76,0.45);}
+  .bracket-round:not(:first-child) .bracket-match-wrap::before{content:'';position:absolute;right:-4px;top:50%;width:8px;height:2px;background:rgba(201,168,76,0.45);}
+  .bracket-date{font-size:10px;color:var(--gold);text-align:center;padding:2px 4px;background:rgba(201,168,76,0.07);border-bottom:1px solid rgba(201,168,76,0.12);font-weight:600;}
+  .bracket-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 8px;background:rgba(201,168,76,0.08);border-bottom:1px solid rgba(201,168,76,0.14);}
+  .bracket-route{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bracket-date-inline{font-size:9.5px;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;}
+  .bracket-team{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:14px;border-bottom:1px solid rgba(255,255,255,0.05);overflow:hidden;color:var(--text-primary);}
+  .bracket-team:last-child{border-bottom:none;}
+  .bracket-team.winner{color:var(--gold);font-weight:700;}
+  .bracket-team.tbd{color:var(--text-secondary);font-style:italic;font-size:12px;}
+  .bracket-team.slot{color:#B8C0CE;}
+  .slot-label{font-size:12.5px;line-height:1.2;white-space:normal;font-weight:600;}
+  .slot-label.tbd{font-style:italic;font-weight:400;color:var(--text-secondary);}
+  .scorers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+  .scorer-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
+  .scorer-rank{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--text-secondary);min-width:32px;text-align:center;line-height:1;}
+  .scorer-rank.top3{color:var(--gold);}
+  .scorer-info{flex:1;min-width:0;}
+  .scorer-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .scorer-team{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin-top:3px;}
+  .scorer-goals{text-align:center;}
+  .goals-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);line-height:1;display:block;}
+  .goals-label{font-size:10px;color:var(--text-secondary);letter-spacing:1px;}
+  /* statistics tab: three columns */
+  .stats-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .stat-col{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;padding:14px;}
+  .stat-col-title{font-size:15px;font-weight:700;color:var(--gold);text-align:center;padding-bottom:10px;margin-bottom:8px;border-bottom:1px solid var(--dark-border);}
+  .stat-empty{color:var(--text-secondary);font-size:13px;text-align:center;padding:20px 0;}
+  .stat-leaders{background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);border-radius:8px;padding:2px 4px;margin-bottom:8px;}
+  .stat-row{display:flex;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid rgba(255,255,255,0.03);}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-rank{min-width:20px;text-align:center;font-size:12px;color:var(--text-secondary);font-weight:700;}
+  .stat-leaders .stat-rank{color:var(--gold);}
+  .stat-name{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .stat-team{font-size:11px;color:var(--text-secondary);white-space:nowrap;}
+  .stat-figure{min-width:30px;text-align:center;}
+  .stat-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);line-height:1;}
+  .card-badge{display:inline-block;min-width:18px;text-align:center;font-size:11px;font-weight:700;border-radius:3px;padding:1px 4px;margin-left:2px;color:#1a1a1a;}
+  .card-badge.yellow{background:#F4C430;}
+  .card-badge.red{background:#E74C3C;color:#fff;}
+  .stat-more{display:none;}
+  .stat-more.open{display:block;}
+  .stat-expand{width:100%;margin-top:8px;background:rgba(255,255,255,0.04);border:1px solid var(--dark-border);color:var(--text-secondary);font-family:'Assistant',sans-serif;font-size:12px;font-weight:600;padding:7px;border-radius:8px;cursor:pointer;transition:all 0.2s;}
+  .stat-expand:hover{color:var(--gold);border-color:rgba(201,168,76,0.4);}
+  .stadiums-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+  .stadium-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;overflow:hidden;transition:border-color 0.2s,transform 0.2s;}
+  .stadium-card:hover{border-color:rgba(201,168,76,0.4);transform:translateY(-2px);}
+  .stadium-photo{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#15233b,#0d1829);overflow:hidden;}
+  .stadium-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .stadium-noimg{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:40px;opacity:0.3;}
+  .stadium-photo.noimg .stadium-noimg{display:flex;}
+  .stadium-photo.noimg img{display:none;}
+  .stadium-body{padding:12px 14px;}
+  .stadium-name{font-weight:700;font-size:15px;color:var(--gold);}
+  .stadium-city{font-size:12px;color:var(--text-secondary);margin-top:4px;display:flex;align-items:center;gap:6px;}
+  .stadium-flag{font-size:16px;}
+  footer{text-align:center;padding:2rem;color:var(--text-secondary);font-size:12px;border-top:1px solid var(--dark-border);margin-top:2rem;}
+  /* clickable team cells */
+  .team-link{cursor:pointer;border-radius:6px;transition:color 0.15s;}
+  .team-link:hover{color:var(--gold);}
+  .team-cell.team-link:hover span{color:var(--gold);}
+  /* team detail page */
+  .back-btn{background:var(--dark-card);border:1px solid var(--dark-border);color:var(--text-secondary);font-family:'Assistant',sans-serif;font-size:14px;font-weight:600;padding:8px 18px;border-radius:20px;cursor:pointer;transition:all 0.2s;margin-bottom:1.5rem;}
+  .back-btn:hover{border-color:rgba(201,168,76,0.5);color:var(--gold);}
+  .team-hero{display:flex;align-items:center;gap:18px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--dark-border);}
+  .team-hero-flag{width:72px;height:54px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,0.12);}
+  .team-hero-name{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;color:var(--text-primary);line-height:1;}
+  .team-hero-group{color:var(--gold);font-size:14px;font-weight:600;margin-top:6px;}
+  .team-tabs{display:flex;gap:8px;margin-bottom:1.5rem;}
+  .team-tab{background:var(--dark-card);border:1px solid var(--dark-border);color:var(--text-secondary);font-family:'Assistant',sans-serif;font-size:14px;font-weight:600;padding:9px 22px;border-radius:22px;cursor:pointer;transition:all 0.2s;}
+  .team-tab.active{background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.5);color:var(--gold);}
+  .team-tab-panel{display:none;}
+  .team-tab-panel.active{display:block;}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+  .info-card{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;padding:18px 20px;}
+  .info-label{font-size:12px;color:var(--text-secondary);letter-spacing:0.5px;margin-bottom:8px;}
+  .info-val{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold);line-height:1;}
+  /* tooltip */
+  .tip{position:relative;cursor:help;border-bottom:1px dashed rgba(201,168,76,0.5);}
+  .tip-icon{font-size:14px;vertical-align:super;}
+  .tip-box{display:none;position:absolute;bottom:calc(100% + 10px);right:0;width:min(280px,80vw);background:#1c2536;border:1px solid rgba(201,168,76,0.4);border-radius:10px;padding:12px 14px;font-family:'Assistant',sans-serif;font-size:13px;font-weight:400;line-height:1.5;color:var(--text-primary);z-index:50;box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+  .tip:hover .tip-box,.tip:focus .tip-box{display:block;}
+  /* squad display */
+  .squad-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .squad-group{background:var(--dark-card);border:1px solid var(--dark-border);border-radius:12px;overflow:hidden;}
+  .squad-group-title{background:rgba(201,168,76,0.1);color:var(--gold);font-weight:700;font-size:14px;padding:10px 14px;border-bottom:1px solid var(--dark-border);display:flex;align-items:center;gap:8px;}
+  .squad-count{margin-right:auto;background:rgba(201,168,76,0.15);border-radius:10px;padding:1px 9px;font-size:12px;}
+  .squad-list{padding:4px 0;}
+  .player-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid rgba(255,255,255,0.03);}
+  .player-row:last-child{border-bottom:none;}
+  .player-name{font-weight:600;font-size:13px;color:var(--text-primary);}
+  .player-club{font-size:11px;color:var(--text-secondary);text-align:left;flex-shrink:0;}
+  /* responsive group columns: 4 → 3 → 2 → 1 */
+  @media(max-width:1100px){.groups-grid{grid-template-columns:repeat(3,1fr);}}
+  @media(max-width:820px){.groups-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.content{padding:1rem;}.groups-grid,.scorers-grid,.stadiums-grid,.stats-cols{grid-template-columns:1fr;}.countdown{gap:6px;}.cd-unit{min-width:52px;padding:7px 10px;}.cd-num{font-size:24px;}.scroll-hint{display:block;}.hero{padding:1.25rem 1rem 1rem;}.fixture-team{font-size:15px;}.hero-inner{flex-direction:column;justify-content:center;gap:14px;}.hero-text{justify-content:center;}.wm-top,.wm-sub{justify-content:flex-start;}.fixture-main{gap:16px;}.nav-inner{padding:0.6rem 1rem 0;}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <svg class="trophy-svg" viewBox="0 0 50 92" xmlns="http://www.w3.org/2000/svg" aria-label="World Cup trophy">
+        <defs><linearGradient id="trophyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F5DC98"/><stop offset="45%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#8B6E28"/>
+        </linearGradient></defs>
+        <path d="M25 40 C10 36 9 20 16 10 C12 22 18 32 25 36" fill="url(#trophyGrad)"/>
+        <path d="M25 40 C40 36 41 20 34 10 C38 22 32 32 25 36" fill="url(#trophyGrad)"/>
+        <ellipse cx="25" cy="14" rx="12" ry="13" fill="url(#trophyGrad)"/>
+        <path d="M15 11 Q25 16 35 11 M16 18 Q25 22 34 18 M25 2 L25 27" stroke="#7A5E1E" stroke-width="0.7" fill="none" opacity="0.45"/>
+        <path d="M21 36 C22 52 23 58 24 64 L26 64 C27 58 28 52 29 36 C27 39 23 39 21 36Z" fill="url(#trophyGrad)"/>
+        <rect x="19" y="63" width="12" height="4" rx="1" fill="#1FA04E"/>
+        <rect x="18" y="68" width="14" height="3.5" rx="1" fill="#1FA04E"/>
+        <path d="M16 72 L34 72 L32 80 L18 80 Z" fill="url(#trophyGrad)"/>
+        <rect x="15" y="80" width="20" height="4" rx="2" fill="url(#trophyGrad)"/>
+      </svg>
+      <div class="wordmark">
+        <div class="wm-top"><span>FIFA</span><span>WORLD CUP</span><span class="wm-yr">2026</span></div>
+        <div class="wm-host"><span class="wm-can">CAN</span><span class="wm-mex">MEX</span><span class="wm-usa">USA</span></div>
+        <div class="wm-stats">48 נבחרות · 104 משחקים · 16 אצטדיונים</div>
+        <div id="data-status"></div>
+      </div>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-label">ימים</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">שעות</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">דקות</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">שניות</span></div>
+    </div>
+  </div>
+</div>
+<nav class="nav">
+  <div class="nav-inner">
+  <button class="nav-btn active" data-sec="groups">🏆 בתים</button>
+  <button class="nav-btn" data-sec="fixtures">📅 משחקים</button>
+  <button class="nav-btn" data-sec="knockout">⚡ נוקאאוט</button>
+  <button class="nav-btn" data-sec="scorers">📊 סטטיסטיקה</button>
+  <button class="nav-btn" data-sec="stadiums">🏟️ אצטדיונים</button>
+  </div>
+</nav>
+<div class="content">
+  <div id="section-groups" class="section active">
+    <div class="groups-toggle"><span class="toggle-label">תצוגה:</span><button class="toggle-btn active" data-grp="all">כל הבתים</button><span id="group-letter-btns"></span></div>
+    <div id="groups-container"><div class="loading"><div class="spinner"></div><p>טוען בתים...</p></div></div>
+  </div>
+  <div id="section-fixtures" class="section">
+    <div class="fixtures-controls"><span class="toggle-label">מיון:</span><button class="toggle-btn active" data-sort="date">לפי תאריך</button><button class="toggle-btn" data-sort="group">לפי בית</button></div>
+    <div id="fixtures-container"><div class="loading"><div class="spinner"></div><p>טוען משחקים...</p></div></div>
+  </div>
+  <div id="section-knockout" class="section"><div id="knockout-container"><div class="loading"><div class="spinner"></div><p>טוען נוקאאוט...</p></div></div></div>
+  <div id="section-scorers" class="section"><div id="scorers-container"><div class="loading"><div class="spinner"></div><p>טוען סטטיסטיקה...</p></div></div></div>
+  <div id="section-stadiums" class="section"><div id="stadiums-container"></div></div>
+  <div id="section-team" class="section"><div id="team-container"></div></div>
+</div>
+<footer>נבנה לקראת מונדיאל 2026 · נתונים חיים מ-football-data.org דרך proxy · דגלים מ-flagcdn.com</footer>
+<script src="squads.js"></script>
+<script src="squads.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
